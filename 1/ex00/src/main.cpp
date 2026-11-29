@@ -6,11 +6,16 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:52:38 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/20 16:30:42 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/29 15:35:36 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
+
+# define C_RST	"\033[0m\n"
+# define C_GRE	"\033[32m\n"
+# define C_MAG	"\033[35m\n"
+# define C_CIA	"\033[36m\n"
 
 static bool strInput(std::string str, std::string& input);
 
@@ -29,17 +34,17 @@ int main(void)
 
 	Zombie* zombie1 = newZombie(zombie[0]);
 	Zombie* zombie2 = newZombie(zombie[1]);
-	std::cout << C_CIAN;
+	std::cout << C_CIA;
 	zombie1->announce();
-	std::cout << C_RESET;
+	std::cout << C_RST;
 	zombie2->announce();
-	std::cout << C_MAGENTA;
+	std::cout << C_MAG;
 	randomChump(zombie[2]);
-	std::cout << C_GREEN;
+	std::cout << C_GRE;
 	randomChump(zombie[3]);
-	std::cout << C_CIAN;
+	std::cout << C_CIA;
 	delete zombie1;
-	std::cout << C_RESET;
+	std::cout << C_RST;
 	delete zombie2;
 	return 0;
 }

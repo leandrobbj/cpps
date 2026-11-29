@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 05:23:34 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/20 07:11:33 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/29 14:00:57 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 #include <fstream>
 #include <sstream>
 
-# define C_RESET	"\033[0m"
+# define C_RST	"\033[0m"
 # define C_RED		"\033[31m"
 
 class StreamEditor

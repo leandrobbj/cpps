@@ -6,34 +6,31 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:40:44 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/26 14:18:19 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/29 14:00:57 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Fixed.hpp"
 #include <iostream>
 
-#define C_RESET		"\033[0m"
-#define C_GREEN		"\033[32m"
-#define C_MAGENTA	"\033[35m"
-#define C_CIAN		"\033[36m"
+#define C_RST		"\033[0m"
+#define C_GRE		"\033[32m"
+#define C_MAG	"\033[35m"
+#define C_CIA		"\033[36m"
 
 int	main(void)
 {
-	std::cout << C_CIAN;
+	std::cout << C_CIA;
 	Fixed a;
-	std::cout << C_GREEN;
+	std::cout << C_GRE;
 	Fixed b( a );
-	std::cout << C_MAGENTA;
+	std::cout << C_MAG;
 	Fixed c;
-	std::cout << C_RESET;
+	std::cout << C_RST;
 	c = b;	
-	std::cout << C_CIAN;
-	std::cout << a.getRawBits() << std::endl;
-	std::cout << C_GREEN;
-	std::cout << b.getRawBits() << std::endl;
-	std::cout << C_MAGENTA;
-	std::cout << c.getRawBits() << std::endl;
-	std::cout << C_RESET;
+	std::cout << C_CIA << a.getRawBits() << std::endl;
+	std::cout << C_GRE << b.getRawBits() << std::endl;
+	std::cout << C_MAG << c.getRawBits() << std::endl;
+	std::cout << C_RST;
 	return 0;
 }

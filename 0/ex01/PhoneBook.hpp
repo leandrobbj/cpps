@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 01:01:45 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/23 15:34:32 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/29 15:34:54 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,10 @@
 #include <cctype>
 #include <iomanip>
 
-remover exit, fazer trim e limitar espacos em branco
+remover exit
+fazer trim
+limitar espacos em branco
+colocar bilbiotecas no lugar certo
 
 # ifndef TEST
 #  define TEST 0
