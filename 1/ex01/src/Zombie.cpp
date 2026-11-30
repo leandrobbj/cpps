@@ -6,27 +6,26 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 13:45:39 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/19 13:11:25 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 12:38:30 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
+#include <string>
+#include <iostream>
 
-Zombie::Zombie(): _name("default") {}
+Zombie::Zombie(): name_("default") {}
 
-Zombie::Zombie(std::string name): _name(name) {}
+Zombie::Zombie(std::string name): name_(name) {}
 
-Zombie::~Zombie()
-{
-	std::cout << '<' << _name << " zombie destructor>" << std::endl;
+Zombie::~Zombie() {
+	std::cout << '<' << name_ << " zombie destructor>" << std::endl;
 }
 
-void Zombie::announce(void)
-{
-	std::cout << _name << ": BraiiiiiiinnnzzzZ..."<< std::endl;
+void Zombie::announce(void) {
+	std::cout << name_ << ": BraiiiiiiinnnzzzZ..."<< std::endl;
 }
 
-void Zombie::setName(std::string name)
-{
-	_name = name;
+void Zombie::setName(std::string name) {
+	name_ = name;
 }

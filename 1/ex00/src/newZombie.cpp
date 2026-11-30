@@ -6,13 +6,12 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:31:20 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/19 13:10:58 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 12:24:18 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
 
-Zombie* newZombie(std::string name)
-{
-	return new Zombie(name);
+Zombie* newZombie(std::string name) {
+	return (new Zombie(name));
 }

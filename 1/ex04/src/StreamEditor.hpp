@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 05:23:34 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/29 14:00:57 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 12:54:08 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,18 @@
 # define STREAMEDITOR_HPP
 
 #include <string>
-#include <iostream>
 #include <fstream>
-#include <sstream>
 
 # define C_RST	"\033[0m"
-# define C_RED		"\033[31m"
+# define C_RED	"\033[31m"
 
-class StreamEditor
-{
+class StreamEditor {
 	private:
-		std::string		_name;
-		std::string		_s1;
-		std::string		_s2;
-		std::ifstream	_istream;
-		std::ofstream	_ostream;
+		std::string		file_;
+		std::string		s1_;
+		std::string		s2_;
+		std::ifstream	input_;
+		std::ofstream	output_;
 	public:
 		StreamEditor(char* name, char* s1, char* s2);
 		bool setupStreams();

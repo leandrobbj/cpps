@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 14:11:12 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/29 14:01:02 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 12:26:22 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,7 @@
 # define C_MAG	"\033[35m"
 # define C_CIA	"\033[36m"
 
-int main(void)
-{
+int main(void) {
 	std::string		string = "HI THIS IS BRAIN";
 	std::string*	stringPTR = &string;
 	std::string&	stringREF = string;

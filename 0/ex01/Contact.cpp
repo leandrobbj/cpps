@@ -6,50 +6,41 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 01:01:30 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/19 13:09:54 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 11:54:13 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include"Contact.hpp"
+#include <string>
 
-Contact::Contact()
-{
+Contact::Contact() {}
+
+Contact::~Contact() {}
+
+void Contact::create(std::string info[5]) {
+	first_ = info[0];
+	last_ = info[1];
+	nick_ = info[2];
+	number_ = info[3];
+	secret_ = info[4];
 }
 
-Contact::~Contact()
-{
+std::string Contact::getFirst() {
+	return first_;
 }
 
-void Contact::create(std::string info[5])
-{
-	this->first = info[0];
-	this->last = info[1];
-	this->nick = info[2];
-	this->number = info[3];
-	this->secret = info[4];
+std::string Contact::getLast() {
+	return last_;
 }
 
-std::string Contact::getFirst()
-{
-	return this->first;
+std::string Contact::getNick() {
+	return nick_;
 }
 
-std::string Contact::getLast()
-{
-	return this->last;
+std::string Contact::getNumber() {
+	return number_;
 }
 
-std::string Contact::getNick()
-{
-	return this->nick;
-}
-
-std::string Contact::getNumber()
-{
-	return this->number;
-}
-
-std::string Contact::getSecret()
-{
-	return this->secret;
+std::string Contact::getSecret() {
+	return secret_;
 }

@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 01:01:45 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/19 13:10:03 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 12:23:18 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,14 @@
 #define CONTACT_HPP
 
 #include <string>
-#include <iostream>
 
-class Contact
-{
+class Contact {
 	private:
-		std::string first;
-		std::string last;
-		std::string nick;
-		std::string number;
-		std::string secret;
+		std::string first_;
+		std::string last_;
+		std::string nick_;
+		std::string number_;
+		std::string secret_;
 	public:
 		Contact();
 		~Contact();

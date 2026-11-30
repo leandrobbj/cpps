@@ -6,53 +6,53 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 05:23:37 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/29 14:00:57 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/11/30 12:53:58 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "StreamEditor.hpp"
+#include <string>
+#include <sstream>
+#include <iostream>
+#include <fstream>
 
 StreamEditor::StreamEditor(char* name, char* s1, char* s2)
-	: _name(name), _s1(s1), _s2(s2) {}
+	: file_(name), s1_(s1), s2_(s2) {}
 
-bool StreamEditor::setupStreams()
-{
-	if (_s1.empty())
+bool StreamEditor::setupStreams() {
+	if (s1_.empty())
 		return printError("error: <s1> can't be empty");
 	
-	_istream.open(_name.c_str());
-	if (!_istream.is_open())
+	input_.open(file_.c_str());
+	if (!input_.is_open())
 		return printError("error: can't read file");
 
-	std::string outname = _name + ".replace";
-	_ostream.open(outname.c_str());
-	if (!_ostream.is_open())
+	std::string outname = file_ + ".replace";
+	output_.open(outname.c_str());
+	if (!output_.is_open())
 		return printError("error: can't write file");
 	
 	return true;
 }
 
-void StreamEditor::replaceString()
-{
+void StreamEditor::replaceString() {
 	std::ostringstream	buffer;
-	buffer << _istream.rdbuf();
+	buffer << input_.rdbuf();
 	std::string content = buffer.str();
 
 	size_t	pos = 0;
-	size_t	len1 = _s1.length();
-	size_t	len2 = _s2.length();
+	size_t	len1 = s1_.length();
+	size_t	len2 = s2_.length();
 
-	while ((pos = content.find(_s1, pos)) != std::string::npos)
-	{
+	while ((pos = content.find(s1_, pos)) != std::string::npos) 	{
 		content.erase(pos, len1);
-		content.insert(pos, _s2);
+		content.insert(pos, s2_);
 		pos += len2;
 	}
-	_ostream << content;
+	output_ << content;
 }
 
-bool printError(std::string str)
-{
+bool printError(std::string str) {
 	std::cerr << C_RED << str << C_RST << '\n';
 	return false;
 }
