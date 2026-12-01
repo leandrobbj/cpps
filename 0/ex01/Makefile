@@ -6,16 +6,16 @@
 #    By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 14:44:44 by lbraga            #+#    #+#              #
-#    Updated: 2026/11/20 14:19:44 by lbraga           ###   ########.fr        #
+#    Updated: 2026/12/01 20:07:23 by lbraga           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= phonebook
-HEADERS		= PhoneBook.hpp Contact.hpp
+HEADERS		= src/PhoneBook.hpp src/Contact.hpp
 CXX			= c++
 CXXFLAGS	= -Wall -Werror -Wextra -std=c++98
-SRC			= main.cpp PhoneBook.cpp Contact.cpp
-OBJS		= $(SRC:%.cpp=obj/%.o)
+SRC			= src/main.cpp src/PhoneBook.cpp src/Contact.cpp
+OBJS		= $(SRC:src/%.cpp=obj/%.o)
 
 all: $(NAME)
 
@@ -23,7 +23,7 @@ $(NAME): $(OBJS)
 	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 	@echo "* $(NAME) compiled"
 
-obj/%.o: %.cpp $(HEADERS)
+obj/%.o: src/%.cpp $(HEADERS)
 	@mkdir -p $(@D)
 	@echo "* compiling $<"
 	@$(CXX) $(CXXFLAGS) -c $< -o $@

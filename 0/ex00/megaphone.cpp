@@ -6,22 +6,26 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 14:05:35 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 11:57:56 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 14:34:09 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <iostream>
+#include <string>
+#include <algorithm>
 #include <cctype>
+#include <iostream>
+
+char char_toupper(char c) {
+	return (static_cast<char>(std::toupper(static_cast<unsigned char>(c))));
+}
 
 int	main(int ac, char **av) {
-	unsigned char	c;
-
 	if (ac > 1)
-		for (int i = 1; av[i]; i++)
-			for (int j = 0; av[i][j]; j++) {
-				c = static_cast<unsigned char>(av[i][j]);
-				std::cout << static_cast<char>(std::toupper(c));
-			}
+		for (int i = 1; av[i]; i++) {
+			std::string str = av[i];
+			std::transform(str.begin(), str.end(), str.begin(), char_toupper);
+			std::cout << str;
+		}
 	else
 		std::cout << "* LOUD AND UNBEARABLE FEEDBACK NOISE *";
 	std::cout << '\n';

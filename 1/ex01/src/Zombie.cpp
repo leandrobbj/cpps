@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 13:45:39 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:38:30 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 16:02:20 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include <string>
 #include <iostream>
 
-Zombie::Zombie(): name_("default") {}
+Zombie::Zombie() {}
 
 Zombie::Zombie(std::string name): name_(name) {}
 

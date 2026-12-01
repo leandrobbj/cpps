@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:29:48 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:30:50 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 19:47:39 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,13 @@
 #include <string>
 #include <iostream>
 
-HumanB::HumanB(std::string name) : _name(name), _weapon(NULL) {}
+HumanB::HumanB(std::string name) : name_(name), weapon_(NULL) {}
 
 void HumanB::attack() {
-	if (_weapon)
-		std::cout << _name << " attacks with their " << _weapon->getType() << std::endl;
+	if (weapon_)
+		std::cout << name_ << " attacks with their " << weapon_->getType() << std::endl;
 }
 
-void HumanB::setWeapon(Weapon &weapon) {
-	_weapon = &weapon;
+void HumanB::setWeapon(Weapon& weapon) {
+	weapon_ = &weapon;
 }

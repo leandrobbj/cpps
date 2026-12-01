@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:52:38 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:21:42 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 21:06:10 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,15 +27,18 @@ int main(void) {
 	Zombie*		horde;
 
 	if (!nbrInput("Horde size (int): ", N))
-			return 0;
+			return (0);
 	if (!strInput("Horde name: ", name))
-			return 0;
+			return (0);
 	horde = zombieHorde(N, name);
+
 	std::cout << C_GRE;
 	for (int i = 0; i < N; i++)
 		horde[i].announce();
+
 	std::cout << C_RED;
 	delete[] horde;
+
 	std::cout << C_RST;
 	return (0);
 }

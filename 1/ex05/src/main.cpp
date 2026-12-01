@@ -6,13 +6,20 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 11:40:44 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/20 14:56:53 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 21:23:22 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Harl.hpp"
+#include <string>
+#include <iostream>
 
-static bool strInput(std::string str, std::string& input);
+static bool strInput(std::string& input) {
+	std::cout << input;
+	if (!std::getline(std::cin, input))
+		return (false);
+	return (true);
+}
 
 int	main(void)
 {
@@ -25,19 +32,11 @@ int	main(void)
 	std::cout << "——————————————————————————————————————\n";
 	while(true)
 	{
-		if (!strInput("DEBUG | INFO | WARNING | ERROR | EXIT \n>", level)
-			|| level == "EXIT")
+		level = "\nDEBUG | INFO | WARNING | ERROR | EXIT \n>";
+		if (!strInput(level) || level == "EXIT")
 			break;
 		else
 			harl.complain(level);
 	}
-	return 0;
-}
-
-static bool strInput(std::string str, std::string& input)
-{
-	std::cout << str;
-	if (!std::getline(std::cin, input))
-		return false;
-	return true;
+	return (0);
 }

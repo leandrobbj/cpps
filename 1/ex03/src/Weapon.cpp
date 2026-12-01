@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:32:40 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:31:51 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 19:50:57 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,12 @@
 #include <string>
 #include <iostream>
 
-Weapon::Weapon(std::string type): _type(type) {}
+Weapon::Weapon(std::string type): type_(type) {}
 
 const std::string& Weapon::getType(void) const {
-	return _type;
+	return (type_);
 }
 
 void Weapon::setType(std::string type) {
-	_type = type;
+	type_ = type;
 }

@@ -6,19 +6,19 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 01:01:30 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 11:59:49 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 20:06:06 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PhoneBook.hpp"
 #include <string>
+#include <sstream>
 #include <iostream>
-#include <cctype>
 #include <iomanip>
 
 PhoneBook::PhoneBook(): oldest_(0), entries_(0) {
 	if (TEST)
-		std::cout << "<PhoneBook constructor>\n";
+		std::cout << "<PhoneBook constructor>\n\n";
 }
 
 PhoneBook::~PhoneBook() {
@@ -26,56 +26,23 @@ PhoneBook::~PhoneBook() {
 		std::cout << "\n<PhoneBook destructor>\n";
 }
 
-void PhoneBook::strCleanSpaces(std::string& str) {
-	std::size_t i = 0;
-	std::string tmp;
+void PhoneBook::add() {
+	std::string info[5] = {
+		"\nFirst Name: ",
+		"Last Name: ",
+		"Nick Name: ",
+		"Number: ",
+		"Dark Secret: ",
+	};
 
-	for (; std::isspace(static_cast<unsigned char>(str[i])); i++);
-	while (str[i]) {
-		for (; str[i] && !std::isspace(static_cast<unsigned char>(str[i])); i++)
-			tmp += str[i];
-		for (; std::isspace(static_cast<unsigned char>(str[i])); i++);
-		if (str[i])
-			tmp += ' ';
-	}
-	str = tmp;
-}
-
-std::string PhoneBook::strInput(std::string str) {
-	std::string input;
-	while (true) {
-		std::cout << str;
-		if (!std::getline(std::cin, input))
-			return ("");
-		strCleanSpaces(input);
-		if (input[0])
-			return (input);
-		std::cout << "\033[1A\r\033[0J" << std::flush;
-	}
-}
-
-std::string PhoneBook::strFit(std::string str) {
-	if (str.size() > 10)
-		return (str.substr(0, 9) + '.');
-	return (str);
-}
-
-bool PhoneBook::add() {
-	std::string info[5];
-	info[0] = strInput("\nFirst Name: ");
-	info[1] = strInput("Last Name: ");
-	info[2] = strInput("Nick Name: ");
-	info[3] = strInput("Number: ");
-	info[4] = strInput("Dark Secret: ");
 	for (int i = 0; i < 5; i++)
-		if (info[i].empty())
-			return (false);
+		if (!strInput(info[i]))
+			return;
 	contacts_[oldest_].create(info);
 	std::cout << "Contact created!\n";
 	oldest_ = (oldest_ + 1) % 8;
 	if (entries_ < 8)
 		entries_++;
-	return (true);
 }
 
 void PhoneBook::search() {
@@ -87,8 +54,14 @@ void PhoneBook::search() {
 	printContact();
 }
 
+void PhoneBook::printEntries() {
+	std::cout << "\nEntries: " << entries_ << "\n";
+	std::cout << "Older index: " << oldest_ << "\n";
+}
+
 void PhoneBook::printAll() {
 	int	i = 0;
+
 	std::cout << "                                  PhoneBook\n";
 	std::cout << "———————————————————————————————————————————\n";
 	std::cout << "     index| firstname|  lastname|  nickname\n";
@@ -105,12 +78,13 @@ void PhoneBook::printAll() {
 
 void PhoneBook::printContact() {
 	std::string	input;
+
 	while (true) {
-		input = strInput("Index (1-8): ");
-		if (input[1] || !(input[0] >= '0' && input[0] <='8'))
-			std::cout << "error: incorrect input\n";
-		else if (input[0] == '0')
+		input = "Index (1-8): ";
+		if (!strInput(input))
 			return;
+		if (input[1] || !(input[0] >= '1' && input[0] <='8'))
+			std::cout << "error: incorrect input\n";
 		else if (input[0] -'0' > entries_)
 			std::cout << "error: index empty\n";
 		else
@@ -124,33 +98,29 @@ void PhoneBook::printContact() {
 	std::cout << "Dark Secret: " << contacts_[i].getSecret() << '\n';
 }
 
-void PhoneBook::printEntries() {
-	std::cout << "\nEntries: " << entries_ << "\n";
-	std::cout << "Older index: " << oldest_ << "\n";
-}
-
 void PhoneBook::fill() {
 	std::string info[5];
+
 	info[0] = "Ana";
 	info[1] = "Silva";
 	info[2] = "Aninha";
 	info[3] = "123456";
 	info[4] = "Segredo 0";
 	contacts_[0].create(info);
-	info[0] = "Bartholomeu"; // Mais de 10 caracteres
+	info[0] = "Bartholomeu";
 	info[1] = "Oliveira";
 	info[2] = "Barth";
 	info[3] = "987654";
 	info[4] = "Segredo 1";
 	contacts_[1].create(info);
-	info[0] = "AidenSmith"; // 10 caracteres certinhos
+	info[0] = "AidenSmith";
 	info[1] = "Costa";
 	info[2] = "Aid";
 	info[3] = "112233";
 	info[4] = "Segredo 2";
 	contacts_[2].create(info);
 	info[0] = "Carlos";
-	info[1] = "Albuquerque"; // Sobrenome longo (> 10 chars)
+	info[1] = "Albuquerque";
 	info[2] = "Carlinhos";
 	info[3] = "445566";
 	info[4] = "Segredo 3";
@@ -181,4 +151,35 @@ void PhoneBook::fill() {
 	contacts_[7].create(info);
 	entries_ = 8;
 	oldest_ = 0;
+}
+
+std::string strFit(std::string str) {
+	if (str.size() > 10)
+		return (str.substr(0, 9) + '.');
+	return (str);
+}
+
+void strCleanSpaces(std::string& str) {
+	std::istringstream input(str);
+	std::string word;
+	std::string tmp;
+
+	while (input >> word) {
+		if (!tmp.empty())
+			tmp += ' ';
+		tmp += word;
+	}
+	str = tmp;
+}
+
+bool strInput(std::string& input) {
+	while (true) {
+		std::cout << input;
+		if (!std::getline(std::cin, input))
+			return (false);
+		strCleanSpaces(input);
+		if (input[0])
+			return (true);
+		std::cout << "\033[1A\r\033[0J" << std::flush;
+	}
 }

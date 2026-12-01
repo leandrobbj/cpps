@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:30:45 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:32:00 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 19:51:15 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,12 @@
 #include <string>
 
 class Weapon {
-	private:
-		std::string _type;
 	public:
 		Weapon(std::string type);
-		void setType(std::string type);
 		const std::string& getType(void) const;
+		void setType(std::string type);
+	private:
+		std::string type_;
 };
 
 #endif

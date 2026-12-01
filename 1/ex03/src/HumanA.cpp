@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 15:55:57 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:30:20 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 16:38:45 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 #include <string>
 #include <iostream>
 
-HumanA::HumanA(std::string name, Weapon &weapon): _name(name), _weapon(weapon) {}
+HumanA::HumanA(std::string name, Weapon& weapon): name_(name), weapon_(weapon) {}
 
 void HumanA::attack() {
-	std::cout << _name << " attacks with their " << _weapon.getType() << std::endl;
+	std::cout << name_ << " attacks with their " << weapon_.getType() << std::endl;
 }

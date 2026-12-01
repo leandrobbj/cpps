@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 16:20:55 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:31:06 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 19:47:49 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@
 #include <string>
 
 class HumanB {
-	private:
-		std::string	_name;
-		Weapon*		_weapon;
 	public:
 		HumanB(std::string name);
-		void setWeapon(Weapon &weapon);
 		void attack();
+		void setWeapon(Weapon& weapon);
+	private:
+		std::string	name_;
+		Weapon*		weapon_;
 };
 
 #endif

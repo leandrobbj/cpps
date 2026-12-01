@@ -6,11 +6,12 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 14:52:38 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:24:07 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 21:04:22 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Zombie.hpp"
+#include <string>
 #include <iostream>
 
 # define C_RST	"\033[0m"
@@ -18,24 +19,25 @@
 # define C_MAG	"\033[35m"
 # define C_CIA	"\033[36m"
 
-static bool strInput(std::string str, std::string& input) {
-	std::cout << str;
+static bool strInput(std::string& input) {
+	std::cout << input;
 	if (!std::getline(std::cin, input))
 		return (false);
 	return (true);
 }
 
 int main(void) {
-	std::string zombie[4];
-	std::string string[4] = {
+	std::string zombie[4] = {
 		"Name newZombie1: ",
 		"Name newZombie2: ",
 		"Name randomChump1: ",
 		"Name randomChump2: ",
 	};
+
 	for (int i = 0; i < 4; i++)
-		if (!strInput(string[i], zombie[i]))
+		if (!strInput(zombie[i]))
 			return (0);
+
 	Zombie* zombie1 = newZombie(zombie[0]);
 	Zombie* zombie2 = newZombie(zombie[1]);
 	

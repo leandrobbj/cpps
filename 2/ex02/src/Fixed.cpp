@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 02:52:51 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/29 15:29:30 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 22:11:53 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,79 +14,79 @@
 #include <iostream>
 #include <cmath>
 
-const int Fixed::_fract = 8;
+const int Fixed::fract_ = 8;
 
-Fixed::Fixed() : _bits(0) {}
+Fixed::Fixed() : bits_(0) {}
 
-Fixed::Fixed(const Fixed& copy): _bits(copy._bits) {}
+Fixed::Fixed(const Fixed& copy): bits_(copy.bits_) {}
 
-Fixed::Fixed(const int val): _bits(val << _fract) {}
+Fixed::Fixed(const int val): bits_(val << fract_) {}
 
 Fixed::Fixed(const float val) {
-	_bits = static_cast<int>(roundf(val * (1 << _fract)));
+	bits_ = static_cast<int>(roundf(val * (1 << fract_)));
 }
 
 Fixed& Fixed::operator=(const Fixed& copy) {
 	if (this != &copy)
-		_bits = copy.getRawBits();
+		bits_ = copy.getRawBits();
 	return (*this);
 }
 
 Fixed::~Fixed() {}
 
 int Fixed::getRawBits() const {
-	return (_bits);
+	return (bits_);
 }
 
 void Fixed::setRawBits(int const raw) {
-	_bits = raw;
+	bits_ = raw;
 }
 
 int Fixed::toInt() const{
-	return (_bits >> _fract);
+	return (bits_ >> fract_);
 }
 
 float Fixed::toFloat() const {
-	return (static_cast<float>(_bits) / static_cast<float>(1 << _fract));
+	return (static_cast<float>(bits_) / static_cast<float>(1 << fract_));
 }
 
-// Comparison Operators
+// Comparison
 
 bool Fixed::operator>(Fixed const& f) const {
-	return (_bits > f._bits);
+	return (bits_ > f.bits_);
 }
 
 bool Fixed::operator<(Fixed const& f) const {
-	return (_bits < f._bits);
+	return (bits_ < f.bits_);
 }
 
 bool Fixed::operator>=(Fixed const& f) const {
-	return (_bits >= f._bits);
+	return (bits_ >= f.bits_);
 }
 
 bool Fixed::operator<=(Fixed const& f) const {
-	return (_bits <= f._bits);
+	return (bits_ <= f.bits_);
 }
 
 bool Fixed::operator==(Fixed const& f) const {
-	return (_bits == f._bits);
+	return (bits_ == f.bits_);
 }
 
 bool Fixed::operator!=(Fixed const& f) const {
-	return (_bits != f._bits);
+	return (bits_ != f.bits_);
 }
 
-// Arithmetic operators
+// Arithmetic
 
 Fixed Fixed::operator+(Fixed const& f) const {
 	Fixed result;
-	result._bits = _bits + f._bits;
+	result.bits_ = bits_ + f.bits_;
 	return (result);
 }
 
 Fixed Fixed::operator-(Fixed const& f) const {
 	Fixed result;
-	result._bits = _bits - f._bits;
+	result.bits_ = bits_ - f.bits_;
 	return (result);
 }
 
@@ -95,32 +95,32 @@ Fixed Fixed::operator*(Fixed const& b) const {
 }
 
 Fixed Fixed::operator/(Fixed const& b) const {
-	if (b._bits != 0)
-		return (Fixed(this->toFloat() / b.toFloat()));
-	return (Fixed());
+	if (b.bits_ == 0)
+		return (Fixed());
+	return (Fixed(this->toFloat() / b.toFloat()));
 }
 
-// Unary Operators
+// Unary
 
 Fixed& Fixed::operator++() {
-	_bits = _bits + 1;
+	bits_ = bits_ + 1;
 	return (*this);
 }
 
 Fixed Fixed::operator++(int) {
 	Fixed tmp(*this);
-	_bits = _bits + 1;
+	bits_ = bits_ + 1;
 	return (tmp);
 }
 
 Fixed& Fixed::operator--() {
-	_bits = _bits - 1;
+	bits_ = bits_ - 1;
 	return (*this);
 }
 
 Fixed Fixed::operator--(int) {
 	Fixed tmp(*this);
-	_bits = _bits - 1;
+	bits_ = bits_ - 1;
 	return (tmp);
 }
 

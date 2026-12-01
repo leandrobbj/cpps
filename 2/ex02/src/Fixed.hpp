@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 02:52:35 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/28 13:09:50 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/01 22:11:37 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,6 @@
 
 class Fixed
 {
-	private:
-		int					_bits;
-		static const int	_fract;
 	public:
 		Fixed();
 		Fixed(const Fixed& copy);
@@ -31,19 +28,19 @@ class Fixed
 		void	setRawBits(int const raw);
 		int		toInt() const;
 		float	toFloat() const;
-		// Comparison Operators
+		// Comparison
 		bool	operator>(Fixed const& f) const;
 		bool	operator<(Fixed const& f) const;
 		bool	operator>=(Fixed const& f) const;
 		bool	operator<=(Fixed const& f) const;
 		bool	operator==(Fixed const& f) const;
 		bool	operator!=(Fixed const& f) const;
-		// Arithmetic operators
+		// Arithmetic
 		Fixed	operator+(Fixed const& f) const;
 		Fixed	operator-(Fixed const& f) const;
 		Fixed	operator*(Fixed const& f) const;
 		Fixed	operator/(Fixed const& f) const;
-		// Unary Operators
+		// Unary
 		Fixed&	operator++();
 		Fixed	operator++(int);
 		Fixed&	operator--();
@@ -53,6 +50,9 @@ class Fixed
 		static Fixed const&	min(Fixed const& a, Fixed const& b);
 		static Fixed&		max(Fixed& a, Fixed& b);
 		static Fixed const&	max(Fixed const& a, Fixed const& b);
+	private:
+		int					bits_;
+		static const int	fract_;
 };
 
 std::ostream& operator<<(std::ostream& output, Fixed const& val);
