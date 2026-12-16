@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 01:01:45 by lbraga            #+#    #+#             */
-/*   Updated: 2026/11/30 12:23:18 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/16 14:48:52 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,6 @@
 #include <string>
 
 class Contact {
-	private:
-		std::string first_;
-		std::string last_;
-		std::string nick_;
-		std::string number_;
-		std::string secret_;
 	public:
 		Contact();
 		~Contact();
@@ -31,6 +25,12 @@ class Contact {
 		std::string getNick();
 		std::string getNumber();
 		std::string getSecret();
+	private:
+		std::string first_;
+		std::string last_;
+		std::string nick_;
+		std::string number_;
+		std::string secret_;
 };
 
 #endif
