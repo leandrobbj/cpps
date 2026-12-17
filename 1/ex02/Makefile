@@ -6,20 +6,20 @@
 #    By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 14:44:44 by lbraga            #+#    #+#              #
-#    Updated: 2026/11/19 21:08:05 by lbraga           ###   ########.fr        #
+#    Updated: 2026/12/16 17:26:16 by lbraga           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= brain
 CXX			= c++
-CXXFLAGS	= -Wall -Werror -Wextra -std=c++98
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 SRC			= main.cpp
 OBJS		= $(SRC:%.cpp=%.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 	@echo "* $(NAME) compiled"
 
 %.o: %.cpp

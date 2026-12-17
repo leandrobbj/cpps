@@ -6,21 +6,21 @@
 #    By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 14:44:44 by lbraga            #+#    #+#              #
-#    Updated: 2026/11/20 15:01:24 by lbraga           ###   ########.fr        #
+#    Updated: 2026/12/17 14:02:32 by lbraga           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= streamEditor
 HEADERS		= src/StreamEditor.hpp
 CXX			= c++
-CXXFLAGS	= -Wall -Werror -Wextra -std=c++98
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 SRC			= src/main.cpp src/StreamEditor.cpp
 OBJS		= $(SRC:src/%.cpp=obj/%.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 	@echo "* $(NAME) compiled"
 
 obj/%.o: src/%.cpp $(HEADERS)

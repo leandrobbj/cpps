@@ -6,14 +6,14 @@
 #    By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/05 14:44:44 by lbraga            #+#    #+#              #
-#    Updated: 2026/11/19 16:39:12 by lbraga           ###   ########.fr        #
+#    Updated: 2026/12/16 17:25:40 by lbraga           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME		= zombie
 HEADERS		= src/Zombie.hpp
 CXX			= c++
-CXXFLAGS	= -Wall -Werror -Wextra -std=c++98
+CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 VALFLAGS	= --leak-check=full --show-leak-kinds=all --track-origins=yes --keep-stacktraces=alloc-and-free
 SRC			= src/main.cpp src/Zombie.cpp src/newZombie.cpp src/randomChump.cpp
 OBJS		= $(SRC:src/%.cpp=obj/%.o)
@@ -21,7 +21,7 @@ OBJS		= $(SRC:src/%.cpp=obj/%.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 	@echo "* $(NAME) compiled"
 
 obj/%.o: src/%.cpp $(HEADERS)

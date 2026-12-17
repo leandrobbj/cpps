@@ -6,7 +6,7 @@
 /*   By: lbraga <lbraga@student.42lisboa.com>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 05:23:37 by lbraga            #+#    #+#             */
-/*   Updated: 2026/12/01 21:09:12 by lbraga           ###   ########.fr       */
+/*   Updated: 2026/12/17 14:00:57 by lbraga           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ bool StreamEditor::parseStreams() {
 	if (!input_.is_open())
 		return (printError("error: can't read file"));
 	if (s1_.empty())
-	return (printError("error: <s1> can't be empty"));
+		return (printError("error: <s1> can't be empty"));
 	std::string outname = file_ + ".replace";
 	output_.open(outname.c_str());
 	if (!output_.is_open())
@@ -36,7 +36,6 @@ void StreamEditor::replaceString() {
 	std::ostringstream	buffer;
 	buffer << input_.rdbuf();
 	std::string content = buffer.str();
-
 	size_t	pos = 0;
 	size_t	len1 = s1_.length();
 	size_t	len2 = s2_.length();
